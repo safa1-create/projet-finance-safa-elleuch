@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte courant</title>
+<link rel="stylesheet" href="courant.css">
+</head>
+<body>
+<h1>Mon compte courant</h1>
+
+<div class="cards" id="cards"></div>
+
+<section class="panel">
+  <h2>Paramètres du compte</h2>
+  <div class="grid">
+    <div><label for="d0">Date de début (date de valeur)</label><input type="date" id="d0"></div>
+    <div><label for="dEnd">Date d'arrêté</label><input type="date" id="dEnd"></div>
+    <div><label for="s0">Solde initial en DT (négatif = débiteur)</label><input type="number" step="any" id="s0"></div>
+    <div><label for="tx0">Taux débiteur initial (%)</label><input type="number" step="any" id="tx0"></div>
+    <div><label for="cp">Commission du plus fort découvert (%)</label><input type="number" step="any" id="cp"></div>
+    <div><label for="cd">Commission de débit (%)</label><input type="number" step="any" id="cd"></div>
+    <div><label for="vc">Jours de valeur après un crédit</label><input type="number" id="vc"></div>
+    <div><label for="vd">Jours de valeur avant un débit</label><input type="number" id="vd"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="net"> Regrouper les opérations d'un même jour (comme dans l'exemple)</label>
+  <button id="calc">Recalculer</button>
+  <button class="sec" id="sample">Charger l'exemple</button>
+  <button class="sec" id="reset">Tout effacer</button>
+</section>
+
+<section class="panel">
+  <h2>Changement de taux</h2>
+  <div class="grid">
+    <div><label for="rDate">À partir du</label><input type="date" id="rDate"></div>
+    <div><label for="rTx">Nouveau taux (%)</label><input type="number" step="any" id="rTx" placeholder="Exemple : 8.61"></div>
+  </div>
+  <button id="addRate">Ajouter le taux</button>
+  <p id="rateList"></p>
+</section>
+
+<section class="panel">
+  <h2>Effectuer une opération</h2>
+  <div class="grid">
+    <div><label for="type">Type d'opération</label>
+      <select id="type"><option value="">Choisir</option></select></div>
+    <div><label for="dop">Date de l'opération</label><input type="date" id="dop"></div>
+    <div><label for="amt">Montant en DT</label><input type="number" step="any" min="0" id="amt" placeholder="Exemple : 100"></div>
+  </div>
+  <button id="add">Ajouter l'opération</button>
+  <div class="err" id="err" role="alert"></div>
+</section>
+
+<section class="panel">
+  <h2>Tableau de compte</h2>
+  <div class="wrap"><table id="tbl"></table></div>
+</section>
+
+<section class="panel agios" id="agios"></section>
+
+<script src="courant.js"></script>
+</body>
+</html>
